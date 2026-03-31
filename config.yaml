@@ -1,0 +1,68 @@
+bot:
+  scan_interval_seconds: 1.5
+  collection_wait_min: 2.0
+  collection_wait_max: 4.0
+  exit_key: "F10"
+  max_resources_per_scan: 5
+
+window:
+  name: "Dofus"
+  process_name: "Dofus"
+
+detection:
+  # "template_first" | "color_only" | "template_only"
+  method: "template_first"
+  template_confidence: 0.75
+  template_dir: "templates/"
+  color_fallback: true
+
+  # HSV color ranges (H: 0-179, S: 0-255, V: 0-255 — OpenCV scale)
+  # These are starting points; tune them to your server's texture pack.
+  # To calibrate: screenshot the game, open in GIMP, use the color picker
+  # in HSV mode on the glowing harvestable resource, then set lower/upper
+  # bounds ±15 around the sampled values.
+  color_ranges:
+    wheat:
+      hsv_lower: [18, 80, 100]
+      hsv_upper: [32, 255, 255]
+    flax:
+      hsv_lower: [95, 50, 60]
+      hsv_upper: [130, 255, 255]
+    hemp:
+      hsv_lower: [35, 60, 60]
+      hsv_upper: [75, 255, 255]
+    nettle:
+      hsv_lower: [38, 40, 50]
+      hsv_upper: [80, 200, 200]
+    sage:
+      hsv_lower: [55, 50, 50]
+      hsv_upper: [90, 255, 220]
+    ash_tree:
+      hsv_lower: [15, 30, 80]
+      hsv_upper: [35, 150, 220]
+    chestnut_tree:
+      hsv_lower: [10, 60, 50]
+      hsv_upper: [25, 200, 180]
+    iron_ore:
+      hsv_lower: [0, 0, 90]
+      hsv_upper: [180, 25, 180]
+    copper_ore:
+      hsv_lower: [5, 100, 80]
+      hsv_upper: [18, 255, 200]
+    bronze_ore:
+      hsv_lower: [8, 80, 60]
+      hsv_upper: [20, 200, 180]
+    silver_ore:
+      hsv_lower: [0, 0, 160]
+      hsv_upper: [180, 20, 255]
+
+mouse:
+  move_duration_min: 0.08
+  move_duration_max: 0.25
+  click_offset_range: 5
+  double_click: false
+
+logging:
+  level: "INFO"
+  # Set to empty string "" to disable file logging
+  log_file: "bot.log"
